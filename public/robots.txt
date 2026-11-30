@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://canopy.rielj.xyz/sitemap-index.xml

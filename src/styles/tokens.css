@@ -1,0 +1,109 @@
+/*
+ * Shared by the home page and the Starlight docs.
+ * Layout after tailwindcss.com (1px rule lines, hatched gutters). Colours and type are pi-canopy's
+ * own, from packages/web/src/app/index.css in pi-chat: Geist and JetBrains Mono, ink-blue
+ * surfaces, paper-coloured text and one teal accent. The OKLCH values there are converted to hex.
+ * Dark is the default, as in Starlight; [data-theme='light'] switches.
+ */
+
+:root {
+	--pc-font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+	--pc-font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+	/* The app's night palette: ink-blue page (oklch 0.17 0.02 250), paper text (hue 85). */
+	--pc-bg: #091018;
+	--pc-strong: #efebe2;
+	--pc-text: #d5d0c6;
+	--pc-muted: #9fa9b4;
+	--pc-line: rgb(239 235 226 / 0.1);
+	--pc-line-soft: rgb(239 235 226 / 0.05);
+	--pc-hatch: rgb(239 235 226 / 0.09);
+	--pc-surface: rgb(239 235 226 / 0.04);
+	--pc-solid-line: #1d2732;
+	--pc-solid-surface: #0e1720;
+
+	/* The app's primary teal (oklch 0.78 0.1 190): 10:1 on the page. */
+	--pc-accent: #60ccc5;
+	--pc-accent-text: #60ccc5;
+	--pc-accent-soft: #003c3c;
+	--pc-underline: #60ccc5;
+
+	--pc-button-bg: #1b2530;
+	--pc-button-hover: #26323f;
+	--pc-button-text: #efebe2;
+
+	/* The hero's call to action: the teal with the app's primary-foreground ink (9.3:1). */
+	--pc-cta-bg: #60ccc5;
+	--pc-cta-hover: #83e1db;
+	--pc-cta-text: #001b1d;
+	--pc-cta-glow: rgb(96 204 197 / 0.3);
+
+	--pc-ring: inset 0 0 0 1px rgb(239 235 226 / 0.1);
+	--pc-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+	/* Paper page (5% off white toward hue 85), ink-blue headings and body text. */
+	--pc-bg: #fdfcf9;
+	--pc-strong: #0b1723;
+	--pc-text: #313f4d;
+	--pc-muted: #505c69;
+	--pc-line: rgb(11 23 35 / 0.1);
+	--pc-line-soft: rgb(11 23 35 / 0.05);
+	--pc-hatch: rgb(11 23 35 / 0.06);
+	--pc-surface: rgb(11 23 35 / 0.025);
+	--pc-solid-line: #e0e5eb;
+	--pc-solid-surface: #f4f7fa;
+
+	/* The same teal hue, darkened for paper: 5.5:1 for marks, 6.6:1 for small labels. */
+	--pc-accent: #007373;
+	--pc-accent-text: #006667;
+	--pc-accent-soft: #d6f2ef;
+	--pc-underline: #60ccc5;
+
+	--pc-button-bg: #0b1723;
+	--pc-button-hover: #1d2732;
+	--pc-button-text: #ffffff;
+
+	/* Deep teal with white text (6.8:1). */
+	--pc-cta-bg: #006364;
+	--pc-cta-hover: #005455;
+	--pc-cta-text: #ffffff;
+	--pc-cta-glow: rgb(0 99 100 / 0.3);
+
+	--pc-ring: inset 0 0 0 1px rgb(11 23 35 / 0.1);
+	color-scheme: light;
+}
+
+/* The diagonal hatching Tailwind puts in its gutters. */
+.pc-hatch {
+	background-image: repeating-linear-gradient(315deg, var(--pc-hatch) 0 1px, transparent 0 50%);
+	background-size: 10px 10px;
+}
+
+/* Small mono caps above page titles: the sidebar group's name. */
+.pc-eyebrow {
+	margin: 0;
+	font: 600 0.75rem/1.5rem var(--pc-font-mono);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--pc-accent-text);
+}
+
+::selection {
+	background: var(--pc-accent-soft);
+	color: var(--pc-strong);
+}
+
+:focus-visible {
+	outline: 2px solid var(--pc-accent);
+	outline-offset: 2px;
+}
+
+html {
+	accent-color: var(--pc-accent);
+	scrollbar-color: var(--pc-solid-line) transparent;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}

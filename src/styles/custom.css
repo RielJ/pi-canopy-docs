@@ -1,0 +1,561 @@
+/* Starlight, restyled after tailwindcss.com/docs. Colours come from tokens.css. */
+:root,
+:root[data-theme="light"] {
+	--sl-font: var(--pc-font-body);
+	--sl-font-mono: var(--pc-font-mono);
+
+	--sl-color-accent-low: var(--pc-accent-soft);
+	--sl-color-accent: var(--pc-accent);
+	--sl-color-accent-high: var(--pc-accent-text);
+	--sl-color-text-accent: var(--pc-accent-text);
+	--sl-color-text-invert: var(--pc-bg);
+
+	/* Starlight names its scale for dark mode: "white" is the strongest text in both themes. */
+	--sl-color-white: var(--pc-strong);
+	--sl-color-gray-1: var(--pc-strong);
+	--sl-color-gray-2: var(--pc-text);
+	--sl-color-gray-3: var(--pc-muted);
+	--sl-color-gray-4: var(--pc-muted);
+	--sl-color-gray-5: var(--pc-solid-line);
+	--sl-color-gray-6: var(--pc-solid-surface);
+	--sl-color-gray-7: var(--pc-solid-surface);
+	--sl-color-black: var(--pc-bg);
+
+	--sl-color-bg: var(--pc-bg);
+	--sl-color-bg-nav: var(--pc-bg);
+	--sl-color-bg-sidebar: var(--pc-bg);
+	--sl-color-bg-inline-code: transparent;
+	--sl-color-hairline: var(--pc-line);
+	--sl-color-hairline-light: var(--pc-line);
+	--sl-color-hairline-shade: var(--pc-line);
+
+	--sl-text-h1: 2rem;
+	--sl-text-h2: 1.25rem;
+	--sl-text-h3: 1.0625rem;
+	--sl-text-h4: 1rem;
+	--sl-line-height: 1.75;
+	--sl-line-height-headings: 1.3;
+	--sl-content-width: 56rem;
+	--pc-toc-width: 16rem;
+}
+
+body {
+	font-size: 1rem;
+	color: var(--pc-text);
+}
+
+/* Header: page colour, one hairline under it. The branch icon sits before the name. */
+.site-title {
+	gap: 0.5rem;
+	font-size: 1.125rem;
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	color: var(--pc-strong);
+}
+
+.site-title img {
+	height: 1.5rem;
+	width: auto;
+}
+
+/* Wide screens, as on tailwindcss.com: the text starts beside the sidebar, and a narrow
+   "On this page" column sits at the right edge. Starlight would centre the text and give the
+   column half of the spare width, most of it empty. */
+@media (min-width: 72rem) {
+	:root[data-has-sidebar] .content-panel {
+		padding-inline: 3rem;
+	}
+
+	:root[data-has-sidebar] .main-pane {
+		--sl-content-margin-inline: 0 auto;
+	}
+
+	:root[data-has-toc] .right-sidebar-container {
+		width: var(--pc-toc-width);
+	}
+
+	/* The "On this page" label lines up with the page's eyebrow. */
+	.right-sidebar-panel {
+		padding: 3.5rem 1.5rem 2rem;
+	}
+
+	.right-sidebar-panel .sl-container {
+		width: calc(var(--pc-toc-width) - 3rem);
+	}
+}
+
+/* A hatched strip between the sidebar and the page, as on tailwindcss.com. */
+@media (min-width: 50em) {
+	:root[data-has-sidebar] {
+		--sl-content-inline-start: calc(var(--sl-sidebar-width) + 2.5rem);
+	}
+
+	:root[data-has-sidebar] .main-frame::before {
+		content: "";
+		position: fixed;
+		inset-block: var(--sl-nav-height) 0;
+		inset-inline-start: var(--sl-sidebar-width);
+		width: 2.5rem;
+		border-inline-end: 1px solid var(--pc-line);
+		background-image: repeating-linear-gradient(315deg, var(--pc-hatch) 0 1px, transparent 0 50%);
+		background-size: 10px 10px;
+		background-attachment: fixed;
+		pointer-events: none;
+	}
+}
+
+/* Sidebar: mono group labels, links on a 1px rail, the current page marks the rail. */
+.sidebar-content {
+	padding-top: 2rem;
+}
+
+.sidebar-content .top-level > li + li {
+	margin-top: 2.25rem;
+}
+
+/* The top-level "Try the demo" link sits between groups, outside any rail. */
+.sidebar-content .top-level > li > a {
+	margin-inline-start: 0;
+	padding-inline-start: 0;
+	font-weight: 600;
+	color: var(--pc-accent-text);
+}
+
+.sidebar-content .top-level > li > a:hover {
+	color: var(--pc-strong);
+}
+
+.sidebar-content summary {
+	padding: 0;
+}
+
+.sidebar-content .group-label .large {
+	font: 500 0.75rem/1.5rem var(--pc-font-mono);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--pc-muted);
+}
+
+.sidebar-content summary .caret {
+	color: var(--pc-muted);
+}
+
+.sidebar-content ul ul {
+	margin-top: 0.75rem;
+	border-inline-start: 1px solid var(--pc-line);
+}
+
+.sidebar-content ul ul li {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.sidebar-content a {
+	margin-inline-start: -1px;
+	padding: 0.25rem 0 0.25rem 1rem;
+	border-inline-start: 1px solid transparent;
+	border-radius: 0;
+	font-size: 0.875rem;
+	line-height: 1.5rem;
+	color: var(--pc-text);
+	transition:
+		color 120ms ease,
+		border-color 120ms ease;
+}
+
+.sidebar-content a:hover {
+	border-color: color-mix(in srgb, var(--pc-strong) 25%, transparent);
+	color: var(--pc-strong);
+}
+
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover,
+.sidebar-content a[aria-current="page"]:focus {
+	background: none;
+	border-color: var(--pc-accent);
+	color: var(--pc-strong);
+	font-weight: 600;
+}
+
+/* Page title (see PageTitle.astro for the eyebrow above it). */
+h1#_top {
+	margin-top: 0.25rem;
+	font-weight: 500;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+
+.content-panel:first-of-type {
+	padding-top: 2.5rem;
+}
+
+/* Body copy. */
+.sl-markdown-content {
+	color: var(--pc-text);
+}
+
+.sl-markdown-content :is(h2, h3, h4) {
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	color: var(--pc-strong);
+	text-wrap: balance;
+}
+
+.sl-markdown-content h2 {
+	margin-top: 3rem;
+}
+
+.sl-markdown-content h3 {
+	margin-top: 2rem;
+}
+
+.sl-markdown-content strong {
+	font-weight: 600;
+	color: var(--pc-strong);
+}
+
+/* Links: strong text, a thin teal underline. */
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-button)) {
+	font-weight: 600;
+	color: var(--pc-strong);
+	text-decoration-line: underline;
+	text-decoration-color: var(--pc-underline);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-button)):hover {
+	text-decoration-thickness: 2px;
+}
+
+/* Buttons in pages: pills, as on tailwindcss.com. */
+.sl-link-button {
+	min-height: 2.5rem;
+	padding: 0.5rem 1.125rem;
+	border: 0;
+	border-radius: 999px;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.5rem;
+	text-decoration: none;
+	transition: background-color 120ms ease;
+}
+
+.sl-link-button.primary {
+	background: var(--pc-button-bg);
+	color: var(--pc-button-text);
+}
+
+.sl-link-button.primary:hover {
+	background: var(--pc-button-hover);
+	color: var(--pc-button-text);
+}
+
+.sl-link-button:is(.secondary, .minimal) {
+	background: none;
+	box-shadow: var(--pc-ring);
+	color: var(--pc-strong);
+}
+
+.sl-link-button:is(.secondary, .minimal):hover {
+	background: var(--pc-surface);
+	color: var(--pc-strong);
+}
+
+/* Search: a pill in the header. */
+site-search > button {
+	border-radius: 999px;
+	border-color: var(--pc-line);
+	background: none;
+}
+
+/* Inline code: mono on a soft tint. It breaks only between words, never mid-name. */
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+	padding: 0.125rem 0.375rem;
+	border: 0;
+	border-radius: 0.375rem;
+	background: color-mix(in srgb, var(--pc-strong) 6%, transparent);
+	font-size: 0.85em;
+	font-weight: 500;
+	color: var(--pc-strong);
+	overflow-wrap: break-word;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* On wider screens a name such as `--bind` never splits at its hyphen. Phones keep wrapping
+   so a long path can't push the page sideways. */
+@media (min-width: 50em) {
+	.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+		white-space: nowrap;
+	}
+}
+
+/* Table keys such as `publicUrl` stay on one line. */
+.sl-markdown-content td:first-child > code {
+	white-space: nowrap;
+}
+
+/* Code inside a link: the link underline is enough, no tint. */
+.sl-markdown-content a > code:not(:where(.not-content *)) {
+	padding: 0;
+	background: none;
+	color: inherit;
+}
+
+/* Numbered steps: the boxed 01, 02 of the Tailwind install guide. */
+.sl-steps {
+	--bullet-size: 1.75rem;
+}
+
+.sl-steps > li::before {
+	content: counter(steps-counter, decimal-leading-zero);
+	border: 1px solid color-mix(in srgb, var(--pc-strong) 45%, transparent);
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	font: 500 0.625rem / calc(var(--bullet-size) - 2px) var(--pc-font-mono);
+	letter-spacing: 0.1em;
+	color: var(--pc-strong);
+}
+
+.sl-steps > li::after {
+	background: var(--pc-line);
+}
+
+/* Tabs: plain text, the open one underlined in the text colour. */
+starlight-tabs [role="tablist"] {
+	border-bottom: 1px solid var(--pc-line);
+}
+
+starlight-tabs .tab [role="tab"] {
+	--sl-tab-color-border: transparent;
+	padding-inline: 0.75rem;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	color: var(--pc-muted);
+	box-shadow: 0 1px 0 var(--sl-tab-color-border);
+}
+
+starlight-tabs .tab [role="tab"]:hover {
+	color: var(--pc-strong);
+}
+
+starlight-tabs .tab [role="tab"][aria-selected="true"] {
+	--sl-tab-color-border: var(--pc-strong);
+	color: var(--pc-strong);
+}
+
+/* Notes: a quiet ringed panel with a mono label. */
+.starlight-aside {
+	border: 0;
+	border-radius: 0.75rem;
+	background: var(--pc-surface);
+	box-shadow: var(--pc-ring);
+	color: var(--pc-text);
+}
+
+.starlight-aside__title {
+	font: 600 0.75rem/1.5rem var(--pc-font-mono);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.starlight-aside__icon {
+	width: 1rem;
+	height: 1rem;
+}
+
+/* Right-hand "On this page". */
+starlight-toc h2,
+mobile-starlight-toc .toggle {
+	font-family: var(--pc-font-mono);
+	font-weight: 500;
+	font-size: 0.75rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--pc-muted);
+}
+
+/* Links start at the label's edge; nested headings keep Starlight's 1rem step. */
+starlight-toc a {
+	--pad-inline: 0;
+	color: var(--pc-muted);
+}
+
+starlight-toc a:hover,
+starlight-toc a[aria-current="true"] {
+	color: var(--pc-strong);
+}
+
+/* Prev / next: compact, like Tailwind's pager. A small muted label over a body-size title. */
+.pagination-links {
+	gap: 0.75rem;
+}
+
+.pagination-links a {
+	gap: 0.75rem;
+	padding: 0.75rem 1rem;
+	border-radius: 0.75rem;
+	border-color: var(--pc-line);
+	box-shadow: none;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	color: var(--pc-muted);
+}
+
+.pagination-links a svg {
+	width: 1rem;
+	height: 1rem;
+	flex-shrink: 0;
+}
+
+.pagination-links .link-title {
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--pc-strong);
+}
+
+.pagination-links a:hover {
+	border-color: color-mix(in srgb, var(--pc-strong) 30%, transparent);
+}
+
+/* Screenshots in a hatched frame like Tailwind's previews (Shot.astro), and plain Markdown
+   images, which get a hairline so a dark screenshot keeps its edge on the dark page. */
+.sl-markdown-content .shot {
+	display: block;
+	margin-block: 2rem;
+}
+
+.shot__frame {
+	padding: 0.5rem;
+	border-radius: 1rem;
+	box-shadow: var(--pc-ring);
+	background-image: repeating-linear-gradient(315deg, var(--pc-hatch) 0 1px, transparent 0 50%);
+	background-size: 10px 10px;
+}
+
+.shot__frame img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 0.5rem;
+	box-shadow:
+		0 0 0 1px var(--pc-line),
+		0 8px 24px -12px rgb(0 0 0 / 0.35);
+}
+
+.shot figcaption {
+	margin-top: 0.75rem;
+	font-size: 0.875rem;
+	color: var(--pc-muted);
+}
+
+.sl-markdown-content p > img:not(:where(.not-content *)) {
+	border-radius: 0.5rem;
+	box-shadow: 0 0 0 1px var(--pc-line);
+}
+
+/* A screenshot cut off at the bottom fades out instead of ending on a hard edge. */
+.shot--cut img {
+	mask-image: linear-gradient(to bottom, #000 78%, transparent);
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+/* Keep tab labels on one line; the tab row scrolls sideways on narrow screens. */
+starlight-tabs [role="tab"] {
+	white-space: nowrap;
+}
+
+@media (max-width: 30rem) {
+	starlight-tabs .tab [role="tab"] {
+		padding-inline: 0.5rem;
+	}
+}
+
+/* Code blocks, as on tailwindcss.com: an outer frame with a label row (title left, copy button
+   right) around the code on an inset panel. The panel colours are set in astro.config.mjs:
+   the app's card and inner-card blues, dark in both themes. */
+.expressive-code .frame {
+	padding: 0.25rem;
+	background: #0e1720;
+	border: 1px solid rgb(239 235 226 / 0.08);
+	border-radius: 0.875rem;
+}
+
+.expressive-code .frame.is-terminal .header,
+.expressive-code .frame.has-title:not(.is-terminal) .header {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	min-height: 2.25rem;
+	padding: 0 3rem 0 0.75rem;
+	background: none;
+	border: 0;
+	font-weight: 400;
+	color: #9fa9b4;
+}
+
+.expressive-code .frame .header::before,
+.expressive-code .frame .header::after,
+.expressive-code .frame.has-title:not(.is-terminal) .title::after {
+	content: none;
+}
+
+/* The end padding keeps the last glyph's overhang (the hook of an "f", the top of an "l")
+   inside the title box, which clips its overflow. */
+.expressive-code .frame.has-title:not(.is-terminal) .title {
+	margin: 0;
+	padding: 0 0.125rem 0 0;
+	background: none;
+	border: 0;
+	color: inherit;
+}
+
+.expressive-code .frame pre,
+.expressive-code .frame.has-title pre,
+.expressive-code .frame.is-terminal pre {
+	overflow-x: auto;
+	border: 1px solid rgb(239 235 226 / 0.06);
+	border-radius: 0.625rem;
+}
+
+.expressive-code .frame.has-title code,
+.expressive-code .frame.is-terminal code {
+	border-radius: 0.625rem;
+}
+
+/* The copy button sits in the label row and stays visible. */
+.expressive-code .frame.has-title .copy,
+.expressive-code .frame.is-terminal .copy {
+	inset-block-start: 0.375rem;
+	inset-inline-end: 0.5rem;
+}
+
+.expressive-code .frame .copy {
+	inset-block-start: 0.75rem;
+	inset-inline-end: 0.75rem;
+}
+
+.expressive-code .frame.has-title .copy button,
+.expressive-code .frame.is-terminal .copy button {
+	background: none;
+}
+
+/* Just the icon, no box around it. */
+.expressive-code .copy button::before {
+	content: none;
+}
+
+.expressive-code .copy button,
+.expressive-code .frame:hover .copy button:not(:hover) {
+	opacity: 0.6;
+}
+
+.expressive-code .copy button:hover,
+.expressive-code .copy button:focus-visible {
+	opacity: 1;
+}
