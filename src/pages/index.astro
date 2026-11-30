@@ -1,12 +1,110 @@
 ---
+import { Image } from 'astro:assets';
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import icon from '../assets/pi-canopy-icon.svg';
+import plan from '../assets/landing/plan.png';
+import graph from '../assets/landing/graph.png';
+import question from '../assets/landing/question.png';
+import building from '../assets/landing/building.png';
+import graft from '../assets/landing/graft.png';
 
 const title = 'pi-canopy: run many Pi coding agents on your own machine';
 const description =
 	'pi-canopy is a web app for running many Pi coding agents on your own machine, and for keeping track of what they are doing.';
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.xyz';
+
+const install = ['git clone https://github.com/RielJ/pi-canopy.git', 'cd pi-canopy', 'just install', 'just release', 'just canopy'];
+
+// One feature from the first message to the merge. The window on the left shows the app page
+// and status pill for the step in view; on narrow screens each step shows its own picture.
+const steps = [
+	{
+		page: 'Grow',
+		pill: 'Plan · 6 branches',
+		tone: 'idle',
+		title: 'Talk it through, then read the plan',
+		body: 'Describe a feature on Grow and a driver agent talks it over with you. When it has enough, it proposes a plan: one entry per branch, with its brief, the files it owns, and the branch it waits on. Nothing builds until you launch it.',
+		link: { href: '/concepts/seeds-and-grow/', label: 'Seeds and Grow' },
+		image: plan,
+		alt: 'A plan card headed Plan · 6 branches. Each branch has a title, a brief, a Build tag, the branch it waits on, and the files it owns.',
+		caption: 'Edit the plan, discard it, or launch it. Launch shows the real branch count.',
+	},
+	{
+		page: 'Canopy',
+		pill: 'Waiting 2/6',
+		tone: 'wait',
+		title: 'Launch it and the feature becomes a tree',
+		body: 'The HEAD coordinates the feature and each branch hangs under its parent. Branches with nothing to wait for start on their own. A branch that waits on a sibling stays idle until that sibling is done, and every node wears its status.',
+		link: { href: '/concepts/trees/', label: 'Trees' },
+		image: graph,
+		alt: 'The Canopy page. A HEAD node with the status Waiting 2/6 sits above branch threads marked Done, Checking, Your turn, and Waiting.',
+		caption: 'Builds queue, two at a time by default. Click any node to open its chat.',
+	},
+	{
+		page: 'Your turn',
+		pill: 'Your turn',
+		tone: 'turn',
+		title: 'Agents ask when they need you',
+		body: 'A branch that needs a decision asks with options and a field for your own answer. It lands on the Your turn page, next to failed runs and plans to review, so one list tells you where you are needed.',
+		link: { href: '/concepts/questions/', label: 'Questions and Your turn' },
+		image: question,
+		alt: 'A Questions for you card asking how wallpaper rotation should behave with multiple displays, with three options and a Type my own answer row.',
+		caption: 'Pick an option or type your own. The branch continues with your answer.',
+	},
+	{
+		page: 'Threads',
+		pill: 'Building',
+		tone: 'build',
+		title: 'Open any branch and watch it work',
+		body: 'Each build writes in its own git worktree, on its own branch, so it never touches your checkout. Its chat shows the agent’s messages, its reasoning, each file it edits as a diff, and messages from the siblings it depends on. You can reply while it runs.',
+		link: { href: '/concepts/worktrees-and-graft/', label: 'Worktrees and Graft' },
+		image: building,
+		alt: 'A branch chat with the Building status. A message from a sibling branch, a thinking step, and a diff of RefreshScheduler.swift.',
+		caption: 'The right panel shows the branch’s ancestors, children, and what it waits on.',
+	},
+	{
+		page: 'Threads',
+		pill: 'Done',
+		tone: 'done',
+		title: 'Nothing merges until you say so',
+		body: 'When every branch is done, the HEAD checks the work against its brief and posts a summary. Graft into main squashes the feature into one commit on your base branch. pi-canopy never pushes; run git push when you are ready.',
+		link: { href: '/start/first-feature/', label: 'Your first feature' },
+		image: graft,
+		alt: 'The HEAD chat after all branches finish. A card shows the branch canopy/feat-kakemono-source-rotation, a summary, and a Graft into main button.',
+		caption: 'The button names your base branch. After the merge, Clean up removes the worktrees.',
+	},
+];
+
+const wont = [
+	{
+		title: 'Push to a remote',
+		body: 'A command guard and a rewritten push URL block git push in every agent shell. Publishing is yours.',
+		href: '/concepts/worktrees-and-graft/',
+	},
+	{
+		title: 'Touch your checkout',
+		body: 'Builds write in their own worktrees. When a Discuss chat edits a file, the edit goes to a separate edit worktree.',
+		href: '/concepts/modes/',
+	},
+	{
+		title: 'Merge on its own',
+		body: 'Graft appears once every branch in the tree is complete, and it waits for your click.',
+		href: '/concepts/trees/',
+	},
+	{
+		title: 'Need an account',
+		body: 'The server runs on your computer with your pi CLI’s login, default model, extensions, and skills.',
+		href: '/start/install/',
+	},
+];
+
+const docs = [
+	{ href: '/start/install/', title: 'Install and run', body: 'Build a release, start the server, add a project.' },
+	{ href: '/start/first-feature/', title: 'Your first feature', body: 'One idea to one commit, step by step.' },
+	{ href: '/concepts/statuses/', title: 'Statuses', body: 'What every pill on a node means.' },
+	{ href: '/phone/pairing/', title: 'Pair a phone', body: 'Watch and answer from another device.' },
+];
 ---
 
 <!doctype html>
@@ -43,128 +141,172 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.
 		</script>
 	</head>
 	<body>
-		<!-- Clips the full-width rule lines, so they don't widen the page. -->
-		<div class="page">
-			<header class="top">
-				<a class="brand" href="/">
-					<img src={icon.src} alt="" width="24" height="24" />
-					<span>pi-canopy</span>
+		<header class="top">
+			<a class="brand" href="/">
+				<img src={icon.src} alt="" width="22" height="22" />
+				<span>pi-canopy</span>
+			</a>
+			<nav aria-label="Main">
+				<a href="/start/install/">Docs</a>
+				<a href="/demo/">Demo</a>
+				<a class="icon" href="https://github.com/RielJ/pi-canopy" aria-label="pi-canopy on GitHub">
+					<svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="currentColor">
+						<path
+							d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+						></path>
+					</svg>
 				</a>
-				<nav aria-label="Main">
-					<a href="/start/install/">Docs</a>
-					<a href="/demo/">Demo</a>
-					<a class="icon" href="https://github.com/RielJ/pi-canopy" aria-label="pi-canopy on GitHub">
-						<svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="currentColor">
-							<path
-								d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
-							></path>
-						</svg>
-					</a>
-					<button class="icon" type="button" data-theme-toggle aria-label="Switch to light theme">
-						<svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-							<circle cx="12" cy="12" r="4"></circle>
-							<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-						</svg>
-						<svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-							<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
-						</svg>
-					</button>
-				</nav>
-			</header>
+				<button class="icon" type="button" data-theme-toggle aria-label="Switch to light theme">
+					<svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+						<circle cx="12" cy="12" r="4"></circle>
+						<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+					</svg>
+					<svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+						<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+					</svg>
+				</button>
+			</nav>
+		</header>
 
-			<div class="frame">
-				<main>
-					<section class="hero">
-						<h1 class="ruled">Run many Pi agents, and know what each one is doing.</h1>
-						<p class="lede ruled">
-							pi-canopy is a web app that runs Pi coding agents on your own machine. It is for the day you have several agents
-							going on one project and can no longer say which one is done, which one is stuck, and which one is waiting for
-							you.
-						</p>
-						<div class="actions ruled">
-							<a class="button button--primary" href="/start/install/">Get started</a>
-							<a class="button button--secondary" href="/demo/">Try the demo</a>
+		<main>
+			<section class="hero">
+				<img class="hero__mark" src={icon.src} alt="" width="56" height="56" />
+				<h1>Run many Pi agents, and <span>know what each one is doing</span></h1>
+				<p class="lede">
+					A web app that runs Pi coding agents on your own machine. A feature splits into a tree of branches, each building in
+					its own git worktree, and one page shows which are done, which are stuck, and which are waiting for you.
+				</p>
+
+				<div class="install" data-install>
+					<div class="install__bar">
+						<span>Install and run</span>
+						<button type="button" class="install__copy" data-copy>Copy</button>
+					</div>
+					<pre><code>{install.map((line) => <span class="install__line">{line}</span>)}</code></pre>
+				</div>
+				<p class="install__needs">
+					Needs Node 24, pnpm, just, and a logged-in <code>pi</code> CLI.{" "}
+					<a class="nowrap" href="/start/install/">Full steps</a>
+				</p>
+
+				<div class="actions">
+					<a class="button button--primary" href="/start/first-feature/">Read the walkthrough</a>
+					<a class="button button--secondary" href="/demo/">Try the demo</a>
+				</div>
+			</section>
+
+			<section class="reel" aria-label="Demo video">
+				<figure>
+					<video
+						data-demo
+						autoplay
+						muted
+						loop
+						playsinline
+						preload="metadata"
+						poster="/media/demo-poster.jpg"
+						width="1280"
+						height="720"
+						aria-label="A pi-canopy session: a chat forks into branches, the branches build in their own worktrees, and the feature is grafted into main."
+					>
+						<source src="/media/demo.webm" type="video/webm" />
+						<source src="/media/demo.mp4" type="video/mp4" />
+					</video>
+					<figcaption>One feature, from the first message to Graft into main. 59 seconds, no sound.</figcaption>
+				</figure>
+			</section>
+
+			<section class="walk" aria-labelledby="walk-title">
+				<div class="walk__intro">
+					<p class="kicker">One feature, start to merge</p>
+					<h2 id="walk-title">From a chat to one commit on main</h2>
+				</div>
+
+				<div class="walk__grid">
+					<div class="window" aria-hidden="true">
+						<div class="window__bar">
+							<img src={icon.src} alt="" width="16" height="16" />
+							{steps.map((s, i) => <span class="window__page" data-step-show={i}>{s.page}</span>)}
+							{steps.map((s, i) => <span class={`pill pill--${s.tone}`} data-step-show={i}>{s.pill}</span>)}
 						</div>
-					</section>
+						<div class="window__screen">
+							{steps.map((s, i) => (
+								<Image src={s.image} alt="" widths={[640, 960, 1280]} sizes="(min-width: 64rem) 46vw, 100vw" loading={i === 0 ? 'eager' : 'lazy'} data-step-show={i} />
+							))}
+						</div>
+						<div class="window__caption">
+							{steps.map((s, i) => <p data-step-show={i}>{s.caption}</p>)}
+						</div>
+					</div>
 
-					<section class="demo ruled pc-hatch" aria-label="Demo video">
-						<figure class="video">
-							<div class="video__frame">
-								<video
-									data-demo
-									autoplay
-									muted
-									loop
-									playsinline
-									preload="metadata"
-									poster="/media/demo-poster.jpg"
-									width="1280"
-									height="720"
-									aria-label="A pi-canopy session: a chat forks into branches, the branches build in their own worktrees, and the feature is grafted into main."
-								>
-									<source src="/media/demo.webm" type="video/webm" />
-									<source src="/media/demo.mp4" type="video/mp4" />
-								</video>
-							</div>
-							<figcaption>One feature, from the first message to Graft into main. 59 seconds, no sound.</figcaption>
-						</figure>
-					</section>
+					<ol class="steps">
+						{steps.map((s, i) => (
+							<li class="step" data-step={i}>
+								<p class="kicker">{s.page}</p>
+								<h3>{s.title}</h3>
+								<p>{s.body}</p>
+								<a class="more" href={s.link.href}>{s.link.label}</a>
+								<figure class="step__shot">
+									<Image src={s.image} alt={s.alt} widths={[640, 960]} sizes="100vw" loading="lazy" />
+									<figcaption>{s.caption}</figcaption>
+								</figure>
+							</li>
+						))}
+					</ol>
+				</div>
+			</section>
 
-					<section class="points">
-						<h2 class="ruled">What it does</h2>
-						<dl class="rows">
-							<div class="row ruled">
-								<dt>A feature becomes a tree</dt>
-								<dd>
-									A root is one topic bound to a git repo. Any conversation can fork into branches, and a branch can wait on its
-									siblings. The Canopy page draws every branch with its status. When all branches of a fork finish, their
-									summaries go back into the parent conversation.
-								</dd>
-							</div>
-							<div class="row ruled">
-								<dt>Branches ask when they need you</dt>
-								<dd>
-									An agent that needs a decision asks with buttons and a field for a note. The question lands on the Your turn
-									page, next to failed runs, plans to review and branches ready to start.
-								</dd>
-							</div>
-							<div class="row ruled">
-								<dt>Each build gets its own worktree</dt>
-								<dd>
-									Build mode writes code in its own git worktree, on its own branch, and commits there. Discuss mode talks a
-									change through, and any edit it makes goes to a separate edit worktree. Neither touches your checkout. Builds
-									wait in a queue, two at a time by default.
-								</dd>
-							</div>
-							<div class="row ruled">
-								<dt>You decide what merges</dt>
-								<dd>
-									A feature reaches your base branch only when you click <strong>Graft into main</strong>, or into whichever
-									branch you name. pi-canopy never pushes.
-								</dd>
-							</div>
-						</dl>
-					</section>
+			<section class="wont" aria-labelledby="wont-title">
+				<p class="kicker">By design</p>
+				<h2 id="wont-title">What it won’t do</h2>
+				<ul>
+					{wont.map((w) => (
+						<li>
+							<h3>{w.title}</h3>
+							<p>{w.body}</p>
+							<a class="more" href={w.href}>How</a>
+						</li>
+					))}
+				</ul>
+			</section>
 
-					<section class="note">
-						<h2 class="ruled">It runs on your machine, for one person</h2>
-						<p class="body">
-							pi-canopy is a single-user tool. Its server runs on your computer and uses the login and default model of your
-							<code>pi</code> CLI. The agents run shell commands and edit files with your user's permissions, and anyone with a
-							paired device can make them run commands. Read <a href="/phone/security/">Security</a> before you connect a
-							second device.
-						</p>
-					</section>
-				</main>
+			<section class="trust" aria-labelledby="trust-title">
+				<h2 id="trust-title">One person, one machine</h2>
+				<p>
+					pi-canopy is a single-user tool. The agents run shell commands and edit files with your user’s permissions, and
+					anyone with a paired device can make them run commands. Read <a href="/phone/security/">Security</a> before you
+					connect a second device.
+				</p>
+			</section>
 
-				<footer class="foot ruled">
-					<p>
-						pi-canopy is a personal project by <a href="https://rielj.xyz">Riel Joseph Bulaybulay</a>, MIT licensed.
-						Source on <a href="https://github.com/RielJ/pi-canopy">GitHub</a>.
-					</p>
-				</footer>
-			</div>
-		</div>
+			<section class="docs" aria-labelledby="docs-title">
+				<h2 id="docs-title">Read the docs</h2>
+				<ul>
+					{docs.map((d) => (
+						<li>
+							<a href={d.href}>
+								<span class="docs__title">{d.title}</span>
+								<span class="docs__body">{d.body}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		</main>
+
+		<footer class="foot">
+			<p>
+				A personal project by <a href="https://rielj.xyz">Riel Joseph Bulaybulay</a>. MIT licensed. Built on{" "}
+				<a href="https://pi.dev">Pi</a>.
+			</p>
+			<a class="icon" href="https://github.com/RielJ/pi-canopy" aria-label="pi-canopy on GitHub">
+				<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor">
+					<path
+						d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+					></path>
+				</svg>
+			</a>
+		</footer>
 
 		<script>
 			// Theme toggle. Stored under Starlight's key, so the docs open in the same theme.
@@ -187,6 +329,37 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.
 				root.dataset.theme = e.matches ? 'light' : 'dark';
 				label();
 			});
+
+			// Copy the install commands, one per line.
+			const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
+			copy?.addEventListener('click', async () => {
+				const lines = [...document.querySelectorAll('.install__line')].map((l) => l.textContent ?? '');
+				try {
+					await navigator.clipboard.writeText(lines.join('\n'));
+					copy.textContent = 'Copied';
+				} catch {
+					copy.textContent = 'Select and copy';
+				}
+				setTimeout(() => (copy.textContent = 'Copy'), 1600);
+			});
+
+			// The step nearest the middle of the screen drives the window. Without JS, step 0 shows.
+			const steps = [...document.querySelectorAll<HTMLElement>('[data-step]')];
+			const shown = [...document.querySelectorAll<HTMLElement>('[data-step-show]')];
+			const activate = (index: string) => {
+				for (const el of steps) el.toggleAttribute('data-active', el.dataset.step === index);
+				for (const el of shown) el.toggleAttribute('data-active', el.dataset.stepShow === index);
+			};
+			activate('0');
+			const observer = new IntersectionObserver(
+				(entries) => {
+					for (const entry of entries) {
+						if (entry.isIntersecting) activate((entry.target as HTMLElement).dataset.step ?? '0');
+					}
+				},
+				{ rootMargin: '-45% 0px -45% 0px' },
+			);
+			for (const el of steps) observer.observe(el);
 
 			// With reduced motion, the video stays on its poster until the visitor presses play.
 			const video = document.querySelector<HTMLVideoElement>('[data-demo]');
@@ -214,11 +387,16 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.
 		box-sizing: border-box;
 	}
 
+	html {
+		scroll-padding-top: 4rem;
+	}
+
 	body {
 		margin: 0;
 		background: var(--pc-bg);
 		color: var(--pc-text);
-		font: 400 1rem/1.75 var(--pc-font-body);
+		font: 400 1rem/1.7 var(--pc-font-body);
+		-webkit-font-smoothing: antialiased;
 	}
 
 	h1,
@@ -229,13 +407,22 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.
 		text-wrap: balance;
 	}
 
-	p {
+	p,
+	ul,
+	ol,
+	figure {
 		margin: 0;
+	}
+
+	ul,
+	ol {
+		padding: 0;
+		list-style: none;
 	}
 
 	a {
 		color: var(--pc-strong);
-		font-weight: 600;
+		font-weight: 500;
 		text-decoration: underline 1px var(--pc-underline);
 		text-underline-offset: 3px;
 	}
@@ -245,19 +432,22 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.
 	}
 
 	code {
-		padding: 0.125rem 0.375rem;
-		border-radius: 0.375rem;
+		padding: 0.1rem 0.35rem;
+		border-radius: 0.3rem;
 		background: var(--pc-surface);
 		box-shadow: var(--pc-ring);
 		font: 500 0.875em/1 var(--pc-font-mono);
 		color: var(--pc-strong);
 	}
 
-	.page {
-		overflow-x: clip;
+	.kicker {
+		font: 500 0.75rem/1.5 var(--pc-font-mono);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--pc-accent-text);
 	}
 
-	/* Header: full width, a hairline under it, translucent so the page shows through on scroll. */
+	/* Header */
 	.top {
 		position: sticky;
 		top: 0;
@@ -265,9 +455,9 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		gap: 16px;
+		gap: 1rem;
 		height: 3.5rem;
-		padding-inline: clamp(1rem, 2vw, 1.5rem);
+		padding-inline: clamp(1rem, 3vw, 2rem);
 		border-bottom: 1px solid var(--pc-line);
 		background: color-mix(in srgb, var(--pc-bg) 88%, transparent);
 		backdrop-filter: blur(8px);
@@ -284,25 +474,19 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		font-size: 1.0625rem;
 		font-weight: 600;
 		letter-spacing: -0.01em;
 		text-decoration: none;
 	}
 
-	.brand img {
-		display: block;
-	}
-
 	.top nav {
 		display: flex;
 		align-items: center;
-		gap: clamp(14px, 2vw, 24px);
+		gap: clamp(0.875rem, 2vw, 1.5rem);
 	}
 
 	.top nav a {
 		font-size: 0.875rem;
-		font-weight: 500;
 		text-decoration: none;
 	}
 
@@ -313,6 +497,8 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.
 	.icon {
 		display: inline-grid;
 		place-items: center;
+		min-width: 2rem;
+		min-height: 2rem;
 		padding: 0;
 		border: 0;
 		background: none;
@@ -331,102 +517,145 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.
 		display: none;
 	}
 
-	/* The page column: bordered left and right, with hatched gutters outside it. */
-	.frame {
-		position: relative;
-		width: min(100% - 5rem, 80rem);
-		margin-inline: auto;
-		border-inline: 1px solid var(--pc-line);
-	}
-
-	.frame::before,
-	.frame::after {
-		content: '';
-		position: absolute;
-		inset-block: 0;
-		width: 2.5rem;
-		background-image: repeating-linear-gradient(315deg, var(--pc-hatch) 0 1px, transparent 0 50%);
-		background-size: 10px 10px;
-	}
-
-	.frame::before {
-		right: 100%;
-		border-inline-start: 1px solid var(--pc-line);
-	}
-
-	.frame::after {
-		left: 100%;
-		border-inline-end: 1px solid var(--pc-line);
-	}
-
-	/* A row with a hairline above and below that runs the full width of the window. */
-	.ruled {
-		position: relative;
-	}
-
-	.ruled::before,
-	.ruled::after {
-		content: '';
-		position: absolute;
-		left: -100vw;
-		right: -100vw;
-		height: 1px;
-		background: var(--pc-line);
-		pointer-events: none;
-	}
-
-	.ruled::before {
-		top: 0;
-	}
-
-	.ruled::after {
-		bottom: 0;
-	}
-
 	main > section {
-		padding-top: clamp(4rem, 9vw, 7rem);
+		width: min(100% - 2.5rem, 72rem);
+		margin-inline: auto;
 	}
 
-	/* Hero */
-	.hero > * {
-		padding-inline: 0.5rem;
+	/* Hero: centred, on a dot grid that fades out toward the edges. */
+	main > section.hero {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		padding: clamp(4rem, 10vw, 7rem) 1.25rem 0;
+		text-align: center;
+		isolation: isolate;
 	}
 
-	/* The rules run full width; the h1 and lede stop short of it. */
+	.hero::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 -6rem;
+		z-index: -1;
+		background-image: radial-gradient(var(--pc-line) 1px, transparent 1.5px);
+		background-size: 22px 22px;
+		mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000 30%, transparent 75%);
+	}
+
+	.hero__mark {
+		margin-bottom: 1.75rem;
+	}
+
 	.hero h1 {
-		padding-right: max(0.5rem, 100% - 60rem);
-		font-size: clamp(2.5rem, 6.5vw, 5.25rem);
-		font-weight: 400;
-		line-height: 1.02;
-		letter-spacing: -0.045em;
-		padding-block: 0.25rem 0.5rem;
+		max-width: 52rem;
+		font-size: clamp(2.375rem, 6vw, 4.25rem);
+		font-weight: 500;
+		line-height: 1.05;
+		letter-spacing: -0.04em;
+	}
+
+	.hero h1 span {
+		color: var(--pc-accent-text);
 	}
 
 	.lede {
-		margin-top: 2rem;
-		padding-right: max(0.5rem, 100% - 44rem);
+		max-width: 40rem;
+		margin-top: 1.5rem;
 		font-size: 1.125rem;
-		font-weight: 500;
-		line-height: 1.75rem;
-		color: var(--pc-text);
+		line-height: 1.7;
 		text-wrap: pretty;
+	}
+
+	/* Install: a dark terminal card in both themes, like the docs' code blocks. */
+	.install {
+		width: min(100%, 34rem);
+		margin-top: 2.5rem;
+		border-radius: 0.75rem;
+		background: #141e28;
+		box-shadow:
+			0 0 0 1px rgb(239 235 226 / 0.1),
+			0 18px 40px -24px rgb(0 0 0 / 0.6);
+		text-align: left;
+		overflow: hidden;
+	}
+
+	.install__bar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 0.375rem 0.5rem 0.375rem 1rem;
+		border-bottom: 1px solid rgb(239 235 226 / 0.1);
+		background: #0e1720;
+		font: 500 0.75rem/1.5 var(--pc-font-mono);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: #9fa9b4;
+	}
+
+	.install__copy {
+		min-height: 2rem;
+		padding: 0 0.75rem;
+		border: 0;
+		border-radius: 0.375rem;
+		background: transparent;
+		color: #d5d0c6;
+		font: inherit;
+		cursor: pointer;
+		transition: background-color 120ms ease;
+	}
+
+	.install__copy:hover {
+		background: rgb(239 235 226 / 0.08);
+	}
+
+	.install pre {
+		margin: 0;
+		padding: 1rem 1.25rem;
+		overflow-x: auto;
+	}
+
+	.install code {
+		display: grid;
+		padding: 0;
+		background: none;
+		box-shadow: none;
+		font: 400 0.875rem/1.75 var(--pc-font-mono);
+		color: #efebe2;
+	}
+
+	.install__line::before {
+		content: '$ ';
+		color: #60ccc5;
+		user-select: none;
+	}
+
+	.nowrap {
+		white-space: nowrap;
+	}
+
+	.install__needs {
+		margin-top: 0.875rem;
+		font-size: 0.875rem;
+		color: var(--pc-muted);
 	}
 
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		justify-content: center;
 		gap: 0.75rem;
-		margin-top: 2.5rem;
+		margin-top: 2rem;
 	}
 
 	.button {
 		display: inline-flex;
 		align-items: center;
-		height: 3rem;
-		padding-inline: 1.5rem;
+		height: 2.75rem;
+		padding-inline: 1.25rem;
 		border-radius: 999px;
-		font-size: 1rem;
+		font-size: 0.9375rem;
 		font-weight: 600;
 		text-decoration: none;
 		transition:
@@ -435,7 +664,6 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.
 			transform 150ms var(--pc-ease-out);
 	}
 
-	/* The one call to action on the page: brand colour. */
 	.button--primary {
 		background: var(--pc-cta-bg);
 		color: var(--pc-cta-text);
@@ -453,9 +681,6 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.
 	@media (hover: hover) and (pointer: fine) {
 		.button--primary:hover {
 			background: var(--pc-cta-hover);
-			box-shadow:
-				inset 0 1px 0 rgb(255 255 255 / 0.2),
-				0 10px 28px -8px var(--pc-cta-glow);
 		}
 
 		.button--secondary:hover {
@@ -464,149 +689,433 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://canopy.rielj.
 	}
 
 	.button:active {
-		transform: scale(0.96);
+		transform: scale(0.97);
 	}
 
-	/* Demo: the video on a hatched band, in the same frame as the docs' screenshots. */
-	main > section.demo {
-		margin-top: clamp(3rem, 6vw, 4.5rem);
-		padding: clamp(0.5rem, 2vw, 2rem);
+	/* Video */
+	main > section.reel {
+		margin-top: clamp(3.5rem, 8vw, 5.5rem);
 	}
 
-	.video {
-		margin: 0;
-	}
-
-	.video__frame {
-		padding: 0.5rem;
-		border-radius: 1rem;
-		background: var(--pc-bg);
-		box-shadow: var(--pc-ring);
-	}
-
-	.video video {
+	.reel video {
 		display: block;
 		width: 100%;
 		height: auto;
 		aspect-ratio: 16 / 9;
-		border-radius: 0.5rem;
+		border-radius: 0.75rem;
 		background: #091018;
-		box-shadow: 0 0 0 1px var(--pc-line);
+		box-shadow:
+			0 0 0 1px var(--pc-line),
+			0 30px 60px -30px rgb(0 0 0 / 0.5);
 	}
 
-	.video figcaption {
+	.reel figcaption {
 		margin-top: 0.75rem;
 		font-size: 0.8125rem;
 		color: var(--pc-muted);
+		text-align: center;
 	}
 
 	/* Section headings */
-	.points h2,
-	.note h2 {
-		padding: 0.25rem 0.5rem;
-		font-size: clamp(1.875rem, 3.6vw, 2.5rem);
+	main > section h2 {
+		margin-top: 0.5rem;
+		font-size: clamp(1.75rem, 3.6vw, 2.5rem);
 		font-weight: 500;
-		line-height: 1.2;
-		letter-spacing: -0.025em;
+		line-height: 1.15;
+		letter-spacing: -0.03em;
 	}
 
-	/* What it does: one ruled row per point, the claim on the left and the detail on the right. */
-	.rows {
-		margin: 2.5rem 0 0;
+	.more {
+		display: inline-block;
+		margin-top: 0.75rem;
+		font-size: 0.875rem;
 	}
 
-	.row {
+	.more::after {
+		content: ' →';
+		text-decoration: none;
+		display: inline-block;
+		margin-left: 0.25rem;
+		color: var(--pc-accent-text);
+	}
+
+	/* Walkthrough: steps on a branch line, the app window sticks beside them. */
+	main > section.walk {
+		margin-top: clamp(5rem, 12vw, 9rem);
+	}
+
+	.walk__intro {
+		max-width: 36rem;
+	}
+
+	.walk__grid {
 		display: grid;
-		grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-		gap: 0.5rem clamp(1.5rem, 4vw, 3rem);
-		padding: 1.5rem 0.5rem;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		gap: clamp(2rem, 5vw, 4.5rem);
+		margin-top: 3rem;
 	}
 
-	.row + .row::before {
+	.window {
+		position: sticky;
+		top: calc(50vh - min(22rem, 40vh));
+		align-self: start;
+		border-radius: 0.875rem;
+		background: #091018;
+		box-shadow:
+			0 0 0 1px rgb(239 235 226 / 0.12),
+			0 30px 60px -30px rgb(0 0 0 / 0.55);
+		overflow: hidden;
+	}
+
+	.window__bar {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		height: 2.5rem;
+		padding-inline: 0.875rem;
+		border-bottom: 1px solid rgb(239 235 226 / 0.1);
+		background: #0e1720;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: #efebe2;
+	}
+
+	.window__page[data-active] {
+		margin-right: auto;
+	}
+
+	.pill {
+		padding: 0.125rem 0.5rem;
+		border-radius: 999px;
+		font: 500 0.6875rem/1.5 var(--pc-font-mono);
+	}
+
+	.pill--idle {
+		background: rgb(239 235 226 / 0.08);
+		color: #d5d0c6;
+	}
+
+	.pill--wait {
+		background: rgb(239 235 226 / 0.08);
+		color: #c9d1d9;
+	}
+
+	.pill--turn {
+		background: rgb(245 166 35 / 0.16);
+		color: #f5b955;
+	}
+
+	.pill--build {
+		background: rgb(88 166 255 / 0.15);
+		color: #8cc4ff;
+	}
+
+	.pill--done {
+		background: rgb(96 204 197 / 0.15);
+		color: #7fd8d2;
+	}
+
+	.window__screen {
+		display: grid;
+	}
+
+	.window__screen img {
+		grid-area: 1 / 1;
+		display: block;
+		width: 100%;
+		height: auto;
+		opacity: 0;
+		transition: opacity 280ms var(--pc-ease-out);
+	}
+
+	.window__caption {
+		display: grid;
+		padding: 0.75rem 1rem;
+		border-top: 1px solid rgb(239 235 226 / 0.1);
+		background: #0e1720;
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: #9fa9b4;
+	}
+
+	.window__caption p {
+		grid-area: 1 / 1;
+		opacity: 0;
+		transition: opacity 200ms ease;
+	}
+
+	/* Only the active step's page name, pill, picture and caption show. */
+	.window__bar [data-step-show]:not([data-active]) {
 		display: none;
 	}
 
-	.row dt {
-		color: var(--pc-strong);
-		font-weight: 600;
-		line-height: 1.75rem;
+	.window__screen [data-active],
+	.window__caption [data-active] {
+		opacity: 1;
 	}
 
-	.row dd {
-		margin: 0;
-		max-width: 40rem;
+	/* The branch line: a vertical rule with one node per step. */
+	.steps {
+		position: relative;
+		padding-left: 2rem;
+	}
+
+	.steps::before {
+		content: '';
+		position: absolute;
+		left: 0.375rem;
+		top: 0.5rem;
+		bottom: 0.5rem;
+		width: 1px;
+		background: linear-gradient(var(--pc-line), var(--pc-accent) 15%, var(--pc-accent) 85%, var(--pc-line));
+		opacity: 0.5;
+	}
+
+	.step {
+		position: relative;
+		padding-block: 0 clamp(4rem, 22vh, 12rem);
+	}
+
+	.step:last-child {
+		padding-bottom: 2rem;
+	}
+
+	.step::before {
+		content: '';
+		position: absolute;
+		left: calc(-2rem + 0.375rem - 0.375rem);
+		top: 0.25rem;
+		width: 0.75rem;
+		height: 0.75rem;
+		border-radius: 0.2rem;
+		background: var(--pc-bg);
+		box-shadow: inset 0 0 0 1.5px var(--pc-accent);
+		transition:
+			background-color 200ms ease,
+			box-shadow 200ms ease;
+	}
+
+	.step[data-active]::before {
+		background: var(--pc-accent);
+		box-shadow:
+			inset 0 0 0 1.5px var(--pc-accent),
+			0 0 0 4px var(--pc-accent-soft);
+	}
+
+	.step h3 {
+		margin-top: 0.375rem;
+		font-size: 1.375rem;
+		font-weight: 500;
+		line-height: 1.3;
+		letter-spacing: -0.02em;
+	}
+
+	.step > p:not(.kicker) {
+		margin-top: 0.75rem;
+		max-width: 32rem;
 		text-wrap: pretty;
+		transition: color 200ms ease;
 	}
 
-	.row strong {
-		color: var(--pc-strong);
-		font-weight: 600;
-	}
-
-	.note .body {
-		margin-top: 1.5rem;
-		padding-inline: 0.5rem;
-		max-width: 44rem;
-		box-sizing: content-box;
-		text-wrap: pretty;
-	}
-
-	.foot {
-		margin-top: clamp(4rem, 9vw, 7rem);
-		padding: 1.5rem 0.5rem 2rem;
-		font-size: 0.8125rem;
-		line-height: 1.5rem;
+	.step:not([data-active]) > p:not(.kicker) {
 		color: var(--pc-muted);
 	}
 
-	.foot::after {
+	.step__shot {
 		display: none;
 	}
 
-	.foot a {
+	/* What it won't do */
+	main > section.wont {
+		margin-top: clamp(4rem, 10vw, 7rem);
+		padding-top: clamp(3rem, 7vw, 5rem);
+		border-top: 1px solid var(--pc-line);
+	}
+
+	.wont ul {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1px;
+		margin-top: 2.5rem;
+		border-radius: 0.75rem;
+		background: var(--pc-line);
+		box-shadow: 0 0 0 1px var(--pc-line);
+		overflow: hidden;
+	}
+
+	.wont li {
+		display: flex;
+		flex-direction: column;
+		padding: 1.5rem;
+		background: var(--pc-bg);
+	}
+
+	.wont h3 {
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.wont h3::before {
+		content: 'No. ';
+		color: var(--pc-accent-text);
 		font-weight: 500;
 	}
 
-	@media (max-width: 48rem) {
-		.frame {
-			width: 100%;
-			border-inline: 0;
-		}
+	.wont li p {
+		margin-top: 0.5rem;
+		font-size: 0.9375rem;
+		line-height: 1.6;
+		text-wrap: pretty;
+	}
 
-		.frame::before,
-		.frame::after {
-			display: none;
-		}
+	.wont .more {
+		margin-top: auto;
+		padding-top: 1rem;
+	}
 
-		.hero > *,
-		.points h2,
-		.note h2,
-		.row,
-		.foot {
-			padding-inline: 1rem;
-		}
+	/* Trust note */
+	main > section.trust {
+		margin-top: clamp(4rem, 10vw, 7rem);
+		max-width: 44rem;
+		text-align: center;
+	}
 
-		.note .body {
-			padding-inline: 1rem;
-		}
+	.trust p {
+		margin-top: 1rem;
+		text-wrap: pretty;
+	}
 
-		.row {
-			grid-template-columns: minmax(0, 1fr);
-		}
+	/* Doc cards */
+	main > section.docs {
+		margin-top: clamp(4rem, 10vw, 7rem);
+	}
 
-		main > section.demo {
-			padding: 0.5rem;
+	.docs h2 {
+		text-align: center;
+	}
+
+	.docs ul {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.75rem;
+		margin-top: 2rem;
+	}
+
+	.docs a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		height: 100%;
+		padding: 1.125rem 1.25rem;
+		border-radius: 0.75rem;
+		background: var(--pc-surface);
+		box-shadow: var(--pc-ring);
+		text-decoration: none;
+		transition:
+			box-shadow 150ms ease,
+			background-color 150ms ease;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.docs a:hover {
+			background: var(--pc-line-soft);
+			box-shadow: inset 0 0 0 1px var(--pc-accent);
 		}
 	}
 
-	@media (max-width: 30rem) {
+	.docs__title {
+		font-weight: 600;
+	}
+
+	.docs__body {
+		font-size: 0.875rem;
+		font-weight: 400;
+		line-height: 1.5;
+		color: var(--pc-muted);
+	}
+
+	.foot {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		width: min(100% - 2.5rem, 72rem);
+		margin: clamp(4rem, 10vw, 7rem) auto 0;
+		padding-block: 1.5rem 2rem;
+		border-top: 1px solid var(--pc-line);
+		font-size: 0.8125rem;
+		color: var(--pc-muted);
+	}
+
+	.foot a:not(.icon) {
+		color: var(--pc-text);
+	}
+
+	@media (max-width: 64rem) {
+		.walk__grid {
+			grid-template-columns: minmax(0, 1fr);
+			margin-top: 2rem;
+		}
+
+		.window {
+			display: none;
+		}
+
+		.step {
+			padding-bottom: 3.5rem;
+		}
+
+		.step:not([data-active]) > p:not(.kicker) {
+			color: inherit;
+		}
+
+		.step__shot {
+			display: block;
+			margin-top: 1.25rem;
+		}
+
+		.step__shot img {
+			display: block;
+			width: 100%;
+			height: auto;
+			border-radius: 0.625rem;
+			box-shadow: 0 0 0 1px var(--pc-line);
+		}
+
+		.step__shot figcaption {
+			margin-top: 0.5rem;
+			font-size: 0.8125rem;
+			color: var(--pc-muted);
+		}
+
+		.wont ul,
+		.docs ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 36rem) {
+		.wont ul,
+		.docs ul {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
 		.top nav a[href='/demo/'] {
 			display: none;
+		}
+
+		.foot {
+			flex-direction: column;
+			align-items: flex-start;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.button {
+		.button,
+		.window__screen img,
+		.window__caption p,
+		.step::before {
 			transition: none;
 		}
 
